@@ -9,8 +9,6 @@ import { useRouter } from 'next/navigation';
 import { useSignUpStore } from '@/store/SignupStore';
 import { signIn } from '@/api/auth';
 import { useUserStore } from '@/store/UserStore';
-
-import logo from '/public/logo.png';
 import Google from '@/app/components/login/Google';
 import KaKao from '@/app/components/login/KaKao';
 import TestBox from '@/app/components/login/TestBox';
@@ -96,7 +94,7 @@ export default function Page() {
       <div className="w-full max-w-md">
         <div className="flex justify-center">
           <Image
-            src={logo}
+            src={'/RoutieLogo.svg'}
             alt="Loutie Logo"
             width={340}
             height={220}

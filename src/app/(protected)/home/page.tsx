@@ -37,22 +37,16 @@ export default function Home() {
   const [deleteTargetId, setDeleteTargetId] = useState<number | null>(null);
   const queryClient = useQueryClient();
   const { data: weekData, isPending: weekLoading } = useWeekRoutine();
+
+  const social = searchParams.get('social');
+
   useEffect(() => {
-    const social = searchParams.get('social');
     if (social === 'true') {
-      setIsLoggedIn(true);
-      setIsSocial(true);
-      console.log('✅ 소셜 로그인 상태 세팅 완료');
+      fetch('/api/me').then(() => {
+        useUserStore.getState().setIsLoggedIn(true);
+      });
     }
-  }, [searchParams, setIsLoggedIn, setIsSocial]);
-  // useEffect(() => {
-  //   const social = searchParams.get('social');
-  //   if (social === 'true') {
-  //     setIsLoggedIn(true);
-  //     setIsSocial(true);
-  //     console.log('✅ setIsLoggedIn(true) 실행됨');
-  //   }
-  // }, [searchParams, setIsLoggedIn, setIsSocial]);
+  }, [social]);
 
   useEffect(() => {
     queryClient.prefetchQuery({
@@ -83,7 +77,9 @@ export default function Home() {
   const monday = startOfWeek(today, { weekStartsOn: 1 });
   const mondayStr = format(monday, 'yyyy-MM-dd');
 
+  // 루틴 완료 처리
   const { mutate } = useHandleRoutine(mondayStr, today);
+
   const { mutate: handleDelete } = useDeleteRoutine(mondayStr, today);
 
   const goToCollection = () => {
