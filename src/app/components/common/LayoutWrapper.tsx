@@ -70,7 +70,7 @@ export default function LayoutWrapper({ children }: LayoutWrapperProps) {
     !isAdminSubRoute;
 
   return (
-    <div className="minh-screen mx-auto flex w-full max-w-[614px] flex-col bg-white">
+    <div className="minh-screen mx-auto flex w-full max-w-[614px] flex-col bg-white px-5">
       {showHeader && <Header />}
       <main
         className={`flex-grow dark:bg-[var(--dark-bg-secondary)] ${showBottomNav ? 'pb-[60px]' : ''}`}

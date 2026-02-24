@@ -1,8 +1,6 @@
 import { useOnBoardingStore } from '@/store/onBoarding';
 import Image from 'next/image';
-import logo from '/public/logo.png';
 import image2 from '/public/onBoarding/image2.svg';
-import { Dot } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -25,8 +23,10 @@ export default function First() {
       {/* 상단 영역 */}
       <div className="mb-20 flex flex-col items-center select-none">
         <Image
-          src={logo}
+          src={'/RoutieLogo.svg'}
           alt="logo"
+          width={260}
+          height={40}
           className={`mb-4 w-[260px] transition-all duration-700 ease-out ${
             show ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
           }`}

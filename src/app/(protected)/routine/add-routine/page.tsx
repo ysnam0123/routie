@@ -17,6 +17,7 @@ import LoadingSpinner from '@/app/components/common/ui/LoadingSpinner';
 import CategorySelector from '@/app/components/routine/category/CategorySelector';
 import { useRoutinePreset } from '@/api/routine/getRoutinePreset';
 import { useRouter } from 'next/navigation';
+import { useQueryClient } from '@tanstack/react-query';
 // import { format, startOfWeek } from 'date-fns';
 
 export default function Page() {
@@ -78,6 +79,30 @@ export default function Page() {
   ]);
 
   const { mutate, isPending, isSuccess } = useAddRoutine();
+
+  const queryClient = useQueryClient();
+  const handleAddRoutine = () => {
+    mutate(
+      {
+        AddData: {
+          name: routineName,
+          categoryId: selectedCategory!.categoryId,
+          initDate: initDate,
+          triggerTime: doWhen,
+          isImportant: importance,
+          repeatType: repeatType,
+          repeatValue: repeatValue,
+          repeatTerm: Number(repeatTerm),
+        },
+      },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ['routine-week'] });
+          router.push('/routine');
+        },
+      },
+    );
+  };
 
   useEffect(() => {
     if (isSuccess) {
@@ -200,7 +225,7 @@ export default function Page() {
           </div>
         </div>
 
-        <div className="fixed bottom-[70px] left-1/2 -translate-x-1/2 w-full max-w-[614px] px-5">
+        <div className="fixed bottom-[70px] left-1/2 w-full max-w-[614px] -translate-x-1/2 px-5">
           <Button
             type="submit"
             disabled={!isSubmitEnabled}
@@ -218,12 +243,11 @@ export default function Page() {
                 },
               });
             }}
-            className="w-full py-8 text-xl font-semibold rounded-lg"
+            className="w-full rounded-lg py-8 text-xl font-semibold"
           >
             확인
           </Button>
         </div>
-
 
         {showCatModal && (
           <CategoryBottomSheetContainer

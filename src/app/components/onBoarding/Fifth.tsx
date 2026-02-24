@@ -4,7 +4,6 @@ import character from '/public/images/mainCharacter.png';
 import bg from '/public/profileBg2.png';
 import bg2 from '/public/profileBg.png';
 import Image from 'next/image';
-import logo from '/public/logo.png';
 import { useOnBoardingStore } from '@/store/onBoarding';
 
 export default function Second() {
