@@ -36,17 +36,20 @@ export default function Home() {
   const router = useRouter();
   const [deleteTargetId, setDeleteTargetId] = useState<number | null>(null);
   const queryClient = useQueryClient();
+
   const { data: weekData, isPending: weekLoading } = useWeekRoutine();
 
-  const social = searchParams.get('social');
-
   useEffect(() => {
+    const social = searchParams.get('social');
     if (social === 'true') {
-      fetch('/api/me').then(() => {
-        useUserStore.getState().setIsLoggedIn(true);
-      });
+      setIsLoggedIn(true);
+      setIsSocial(true);
+      console.log('✅ setIsLoggedIn(true) 실행됨');
     }
-  }, [social]);
+  }, [searchParams, setIsLoggedIn, setIsSocial]);
+
+  // 테스트
+  console.log('🔍 social 값:', searchParams.get('social'));
 
   useEffect(() => {
     queryClient.prefetchQuery({
@@ -67,7 +70,10 @@ export default function Home() {
   }, [queryClient]);
 
   const today = format(new Date(), 'yyyy-MM-dd');
+
+  // *
   const filteredRoutines: DayRoutine[] = weekData?.routines?.[today] ?? [];
+
   const total = filteredRoutines.length;
   const done = filteredRoutines.filter((r) => r.isDone).length;
   const successRate = total ? Math.round((done / total) * 100) : 0;
@@ -79,7 +85,6 @@ export default function Home() {
 
   // 루틴 완료 처리
   const { mutate } = useHandleRoutine(mondayStr, today);
-
   const { mutate: handleDelete } = useDeleteRoutine(mondayStr, today);
 
   const goToCollection = () => {
@@ -115,12 +120,13 @@ export default function Home() {
           />
         </div>
 
+        {/*  */}
         {openQuest && <Quest setOpenQuest={setOpenQuest} />}
-
         <div className="flex w-full px-5 dark:border-b-[var(--dark-bg-secondary)]">
           <Profile />
         </div>
 
+        {/*  */}
         {weekLoading && (
           <div className="mt-10 flex min-h-screen w-full flex-col gap-5 rounded-[10px] bg-white px-5 py-4 dark:bg-[var(--dark-bg-primary)]">
             <div className="flex items-center justify-between px-5">
