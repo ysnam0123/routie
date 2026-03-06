@@ -96,8 +96,8 @@ export default function Page() {
           <Image
             src={'/RoutieLogo.svg'}
             alt="Loutie Logo"
-            width={340}
-            height={220}
+            width={226}
+            height={69}
             priority
           />
         </div>

@@ -38,13 +38,12 @@ export default function Agreement() {
     setWantEmail(marketing);
   }, [setWantEmail, marketing]);
 
-  const getCheckColor = (checked: boolean) =>
-    checked ? '#222222' : '#9E9E9E';
+  const getCheckColor = (checked: boolean) => (checked ? '#222222' : '#9E9E9E');
 
   return (
     <>
       {/* 전체 박스 */}
-      <div className="mx-auto w-full max-w-screen-sm cursor-pointer px-5 pt-[50px] select-none">
+      <div className="mx-auto w-full max-w-screen-sm cursor-pointer pt-[50px] select-none">
         {/* 모두 동의 */}
         {/* 전체 박스 */}
         <div className="flex flex-col gap-4">

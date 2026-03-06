@@ -30,15 +30,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const goNext = async () => {
     try {
-      if (step === 2) {
-        try {
-          await signUp(email, password, name);
-          setStep(step + 1);
-        } catch (err) {
-          console.error('❌ 기본정보 입력된 회원가입 실패:', err);
-        }
-        return;
-      }
+      // if (step === 2) {
+      //   try {
+      //     await signUp(email, password, name);
+      //     setStep(step + 1);
+      //   } catch (err) {
+      //     console.error('❌ 기본정보 입력된 회원가입 실패:', err);
+      //   }
+      //   return;
+      // }
 
       if (step === 7) {
         try {

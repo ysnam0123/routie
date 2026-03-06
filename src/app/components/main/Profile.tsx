@@ -8,8 +8,21 @@ import LoadingSpinner from '../common/ui/LoadingSpinner';
 import { useEffect, useState } from 'react';
 import { useUserStore } from '@/store/UserStore';
 
-export default function Profile() {
+interface ProfileProps {
+  profile?: ProfileData;
+  point?: number;
+  userItems?: Item[];
+  isLoading?: boolean;
+}
+export default function Profile({
+  profile,
+  point = 0,
+  userItems,
+  isLoading = false,
+}: ProfileProps) {
+  // 어디씀?
   const isLoggedIn = useUserStore((state) => state.isLoggedIn);
+
   const [equippedItem, setEquippedItem] = useState<
     Record<'TOP' | 'BOTTOM' | 'ACCESSORY', Item | null>
   >({
@@ -17,6 +30,8 @@ export default function Profile() {
     BOTTOM: null,
     ACCESSORY: null,
   });
+
+  // 없음
   const { data: profileData, isLoading: profileLoading } = useQuery<
     ProfileData,
     Error
@@ -28,6 +43,7 @@ export default function Profile() {
     enabled: isLoggedIn,
   });
 
+  // 없음
   const { data: userPointData, isLoading: pointLoading } = useQuery<
     { points: number },
     Error
@@ -39,6 +55,7 @@ export default function Profile() {
     enabled: isLoggedIn,
   });
 
+  // 없음
   // 보유아이템 목록 불러오기
   const { data: itemData, isLoading: characterLoading } = useQuery<
     { data: Item[] },
@@ -54,13 +71,13 @@ export default function Profile() {
   useEffect(() => {
     if (!itemData) return;
 
-    // 로딩 시 장착된 아이템 초기화
     const initSelected: Record<'TOP' | 'BOTTOM' | 'ACCESSORY', Item | null> = {
       TOP: null,
       BOTTOM: null,
       ACCESSORY: null,
     };
 
+    // **
     itemData.data.forEach((item: Item) => {
       if (item.isEquipped) {
         initSelected[item.itemtype] = item;
@@ -73,7 +90,9 @@ export default function Profile() {
   const nickname = profileData?.member?.nickname;
   const badgeKey = profileData?.equippedBadge?.badgeKey ?? 'CLEAN_BRONZE';
   const badgeName = profileData?.equippedBadge?.badgeName ?? '배지 없음';
-  const point = userPointData?.points ?? 0;
+
+  // 없음
+  // const point = userPointData?.points ?? 0;
 
   if (profileLoading || pointLoading || characterLoading) {
     return (

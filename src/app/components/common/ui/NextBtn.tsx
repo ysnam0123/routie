@@ -23,8 +23,9 @@ export default function NextBtn({
   return (
     <>
       <button
-        className={`fixed bottom-0 mx-auto flex h-[100px] w-full max-w-[614px] justify-center pt-[18px] text-lg text-[#FDFDFD] ${disabled ? '' : 'cursor-pointer'
-          } ${className ?? ''}`}
+        className={`fixed right-0 bottom-0 left-0 mx-auto h-20 w-full max-w-[614px] text-lg text-[#FDFDFD] ${
+          disabled ? '' : 'cursor-pointer'
+        } ${className ?? ''}`}
         onClick={!disabled ? onClick : undefined}
       >
         {label}

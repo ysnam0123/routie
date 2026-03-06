@@ -6,16 +6,21 @@ import { useQuery } from '@tanstack/react-query';
 import LoadingSpinner from '../common/ui/LoadingSpinner';
 import { EventQuest, Quest, QuestResponse } from '../../../../types/general';
 
+interface QuestPageProps {
+  setOpenQuest: (value: boolean) => void;
+  className?: string;
+  quests?: QuestResponse;
+}
+
 export default function QuestPage({
   setOpenQuest,
   className,
-}: {
-  setOpenQuest: (value: boolean) => void;
-  className?: string;
-}) {
+  quests,
+}: QuestPageProps) {
   const tabs = ['주간 퀘스트', '이벤트 퀘스트'];
   const [selectedTab, setSelectedTab] = useState(tabs[0]);
 
+  // 유저 퀘스트
   const {
     data: userQuest = { weeklyQuests: [], eventQuests: [] },
     isLoading,
@@ -27,6 +32,7 @@ export default function QuestPage({
     retry: 0,
   });
 
+  // 전체 퀘스트
   const allQuests: (Quest | EventQuest)[] = [
     ...userQuest.weeklyQuests,
     ...userQuest.eventQuests,
@@ -47,6 +53,7 @@ export default function QuestPage({
     );
   }
 
+  // 없음
   if (isError) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#222222] dark:bg-[var(--dark-gray-200)]/50">

@@ -66,10 +66,10 @@ export default function UserInfo({
   };
 
   // 다음 버튼 활성화 조건
+  // emailStatus === 'valid' &&
   const isFormValid =
     name.trim() !== '' &&
     email.trim() !== '' &&
-    emailStatus === 'valid' &&
     isPasswordOkay &&
     password === checkPassword;
 
@@ -80,39 +80,33 @@ export default function UserInfo({
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-screen-sm flex-col gap-[30px] px-5 pt-[50px]">
+      <div className="mx-auto flex w-full max-w-screen-sm flex-col gap-[30px] pt-[50px]">
         <TitleAndInputBox
           title="이름"
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="이름을 입력하세요"
         />
-
-        <div>
-          <TitleAndInputBox
-            title="이메일(아이디)"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              setEmailStatus('idle');
-            }}
-            placeholder="이메일을 입력해주세요"
-            onBlur={validateEmail}
-          />
-          <div className="mt-2">
-            {emailStatus === 'invalid' && (
-              <p className="text-[14px] text-[#D32F2F] dark:text-[var(--dark-red)]">
-                이미 사용 중인 이메일입니다. 다른 이메일을 입력해 주세요.
-              </p>
-            )}
-            {emailStatus === 'valid' && (
-              <p className="text-[14px] text-[#388E3C] dark:text-[var(--dark-green)]">
-                사용 가능한 이메일 입니다.
-              </p>
-            )}
-          </div>
-        </div>
-        {/* 비밀번호 */}
+        <TitleAndInputBox
+          title="이메일(아이디)"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            setEmailStatus('idle');
+          }}
+          placeholder="이메일을 입력해주세요"
+          onBlur={validateEmail}
+        />
+        {/* {emailStatus === 'invalid' && (
+          <p className="text-[14px] text-[#D32F2F] dark:text-[var(--dark-red)]">
+            이미 사용 중인 이메일입니다. 다른 이메일을 입력해 주세요.
+          </p>
+        )}
+        {emailStatus === 'valid' && (
+          <p className="text-[14px] text-[#388E3C] dark:text-[var(--dark-green)]">
+            사용 가능한 이메일 입니다.
+          </p>
+        )} */}
         <div>
           <p className="mb-[10px] text-[16px] font-semibold dark:text-[var(--dark-gray-700)]">
             비밀번호
@@ -141,37 +135,31 @@ export default function UserInfo({
               )}
             </button>
           </div>
-          {/* 비밀번호 확인 체크 */}
-          <div className="mt-[10px] text-[12px]">
-            <div className="flex gap-9">
-              <div className="flex w-[160px] items-center gap-[6px]">
-                {checkConditionIcon(hasLowerUpper)}
-                <span className={checkConditionText(hasLowerUpper)}>
-                  영문 대소문자 최소 1개 포함
-                </span>
-              </div>
-              <div className="flex w-[160px] items-center gap-[6px]">
-                {checkConditionIcon(hasNumber)}
-                <span className={checkConditionText(hasNumber)}>숫자 포함</span>
-              </div>
+          <div className="mt-[10px] grid grid-cols-2 text-[12px]">
+            <div className="flex w-[160px] items-center gap-[6px]">
+              {checkConditionIcon(hasLowerUpper)}
+              <span className={checkConditionText(hasLowerUpper)}>
+                영문 대소문자 최소 1개 포함
+              </span>
             </div>
-            <div className="flex gap-9">
-              <div className="flex w-[160px] items-center gap-[6px]">
-                {checkConditionIcon(hasMinLength)}
-                <span className={checkConditionText(hasMinLength)}>
-                  8자리 이상
-                </span>
-              </div>
-              <div className="flex w-[160px] items-center gap-[6px]">
-                {checkConditionIcon(hasSpecial)}
-                <span className={checkConditionText(hasSpecial)}>
-                  특수 문자 포함( \ &quot; 제외)
-                </span>
-              </div>
+            <div className="flex w-[160px] items-center gap-[6px]">
+              {checkConditionIcon(hasNumber)}
+              <span className={checkConditionText(hasNumber)}>숫자 포함</span>
+            </div>
+            <div className="flex w-[160px] items-center gap-[6px]">
+              {checkConditionIcon(hasMinLength)}
+              <span className={checkConditionText(hasMinLength)}>
+                8자리 이상
+              </span>
+            </div>
+            <div className="flex w-[160px] items-center gap-[6px]">
+              {checkConditionIcon(hasSpecial)}
+              <span className={checkConditionText(hasSpecial)}>
+                특수 문자 포함( \ &quot; 제외)
+              </span>
             </div>
           </div>
         </div>
-        {/* 비밀번호 확인 */}
         <div>
           <p className="mb-[10px] text-[16px] font-semibold dark:text-[var(--dark-gray-700)]">
             비밀번호 확인
