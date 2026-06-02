@@ -20,9 +20,6 @@ export default function Profile({
   userItems,
   isLoading = false,
 }: ProfileProps) {
-  // 어디씀?
-  const isLoggedIn = useUserStore((state) => state.isLoggedIn);
-
   const [equippedItem, setEquippedItem] = useState<
     Record<'TOP' | 'BOTTOM' | 'ACCESSORY', Item | null>
   >({
@@ -32,6 +29,7 @@ export default function Profile({
   });
 
   // 없음
+  const isLoggedIn = useUserStore((state) => state.isLoggedIn);
   const { data: profileData, isLoading: profileLoading } = useQuery<
     ProfileData,
     Error
@@ -90,9 +88,6 @@ export default function Profile({
   const nickname = profileData?.member?.nickname;
   const badgeKey = profileData?.equippedBadge?.badgeKey ?? 'CLEAN_BRONZE';
   const badgeName = profileData?.equippedBadge?.badgeName ?? '배지 없음';
-
-  // 없음
-  // const point = userPointData?.points ?? 0;
 
   if (profileLoading || pointLoading || characterLoading) {
     return (

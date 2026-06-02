@@ -68,6 +68,7 @@ export default function Header() {
     setNotiList((prev) => [newNoti, ...prev]);
   };
 
+  // 없음
   const { connect, disconnect } = useNotificationWebSocket(
     handleNewNotification,
   );
